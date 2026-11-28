@@ -49,7 +49,7 @@ class Page extends Model
      * them as its slug.
      */
     public const RESERVED_SLUGS = [
-        'about-us', 'products', 'certificates', 'contact-us', 'contact', 'enquiries',
+        'about-us', 'products', 'certificates', 'clients', 'contact-us', 'contact', 'enquiries',
         'admin', 'login', 'logout', 'build', 'storage', 'uploads', 'up', 'vendor',
         'robots', 'sitemap', 'favicon',
     ];

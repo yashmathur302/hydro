@@ -23,6 +23,7 @@ final class HomePageController extends Controller
             'stats' => $pageSections->section(HomeSection::Stats),
             'whyUs' => $pageSections->section(HomeSection::WhyUs),
             'certificates' => $pageSections->section(HomeSection::Certificates),
+            'clients' => $pageSections->section(HomeSection::Clients),
         ]);
     }
 

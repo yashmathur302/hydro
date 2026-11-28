@@ -1,6 +1,7 @@
 <x-admin.layout title="Clients">
     <x-slot:header>
-        <x-admin.page-header title="Clients" description="Client logos shown on the home page.">
+        <x-admin.page-header title="Clients" description="The first {{ \App\Models\Client::HOME_LIMIT }} active logos appear on the home and About Us pages; all of them on the Clients page.">
+            <x-admin.button :href="route('admin.clients-page.edit')" variant="secondary" icon="image">Page banner</x-admin.button>
             <x-admin.button :href="route('admin.clients.create')" icon="plus">Add client</x-admin.button>
         </x-admin.page-header>
     </x-slot:header>

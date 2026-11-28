@@ -36,7 +36,9 @@ final class HomeController extends Controller
             'industries' => Industry::query()->active()->ordered()->get(),
             'stats' => $pageSections->section(HomeSection::Stats),
             'whyUs' => $pageSections->section(HomeSection::WhyUs),
-            'clients' => Client::query()->active()->ordered()->get(),
+            'clientsSection' => $pageSections->section(HomeSection::Clients),
+            'clients' => Client::query()->active()->ordered()->limit(Client::HOME_LIMIT)->get(),
+            'hasMoreClients' => Client::query()->active()->count() > Client::HOME_LIMIT,
             'certificatesSection' => $pageSections->section(HomeSection::Certificates),
             'certificates' => Certificate::query()->active()->ordered()->limit(Certificate::HOME_LIMIT)->get(),
         ]);

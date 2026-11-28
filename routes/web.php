@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Site\AboutController;
 use App\Http\Controllers\Site\CertificatesController;
+use App\Http\Controllers\Site\ClientsController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\ContactMessageController;
 use App\Http\Controllers\Site\HomeController;
@@ -22,6 +23,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::get('about-us', AboutController::class)->name('about');
 Route::get('certificates', CertificatesController::class)->name('certificates');
+Route::get('clients', ClientsController::class)->name('clients');
 Route::get('products', [ProductController::class, 'index'])->name('products.index');
 Route::get('products/{slug}', [ProductController::class, 'show'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')

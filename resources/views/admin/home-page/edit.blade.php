@@ -26,6 +26,7 @@
                 <li><a class="segmented__item" href="#counters" data-section-link>Counters</a></li>
                 <li><a class="segmented__item" href="#why-us" data-section-link>Why choose us</a></li>
                 <li><a class="segmented__item" href="#certificates" data-section-link>Certificates</a></li>
+                <li><a class="segmented__item" href="#clients" data-section-link>Clients</a></li>
             </ul>
         </nav>
 
@@ -150,6 +151,17 @@
                     </div>
                     <x-admin.form.input name="certificates[link_label]" label="Link text" :value="$certificates['link_label']" maxlength="40" hint="Link to the Certificates page under the cards. Leave empty to hide." />
                     <p class="mb-0"><a href="{{ route('admin.certificates.index') }}">Manage certificates</a></p>
+                </div>
+            </x-admin.card>
+
+            <x-admin.card id="clients" title="Clients" description="Shows the first {{ \App\Models\Client::HOME_LIMIT }} active client logos here and on the About Us page; all of them on the Clients page. The section is hidden while there are none.">
+                <div class="form-stack">
+                    <div class="form-grid">
+                        <x-admin.form.input name="clients[eyebrow]" label="Small text above the heading" :value="$clients['eyebrow']" maxlength="80" />
+                        <x-admin.form.input name="clients[heading]" label="Heading" :value="$clients['heading']" required maxlength="120" />
+                    </div>
+                    <x-admin.form.input name="clients[link_label]" label="Button text" :value="$clients['link_label']" maxlength="40" hint="Button to the Clients page, shown when there are more than {{ \App\Models\Client::HOME_LIMIT }} logos. Leave empty to hide." />
+                    <p class="mb-0"><a href="{{ route('admin.clients.index') }}">Manage clients</a></p>
                 </div>
             </x-admin.card>
 

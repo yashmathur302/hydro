@@ -136,6 +136,7 @@ final class HomePageManagementTest extends TestCase
             'industries' => ['heading' => 'Industries heading'],
             'why_us' => ['heading' => 'Why heading'],
             'certificates' => ['heading' => 'Certificates heading'],
+            'clients' => ['heading' => 'Clients heading'],
         ], $overrides);
     }
 }

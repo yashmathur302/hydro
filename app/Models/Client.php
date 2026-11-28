@@ -28,6 +28,11 @@ class Client extends Model
     use HasPublishedScope;
 
     /**
+     * How many logos the home and About Us pages show; the rest are on the Clients page.
+     */
+    public const HOME_LIMIT = 8;
+
+    /**
      * @var list<string>
      */
     protected $fillable = [

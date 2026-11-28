@@ -28,7 +28,9 @@ final class AboutController extends Controller
             'banner' => $banner,
             'about' => $pageSections->section(HomeSection::About),
             'whyUs' => $pageSections->section(HomeSection::WhyUs),
-            'clients' => Client::query()->active()->ordered()->get(),
+            'clientsSection' => $pageSections->section(HomeSection::Clients),
+            'clients' => Client::query()->active()->ordered()->limit(Client::HOME_LIMIT)->get(),
+            'hasMoreClients' => Client::query()->active()->count() > Client::HOME_LIMIT,
             'stats' => $pageSections->section(HomeSection::Stats),
         ]);
     }

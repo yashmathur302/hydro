@@ -19,6 +19,7 @@ enum HomeSection: string implements EditablePageSection
     case Stats = 'stats';
     case WhyUs = 'why_us';
     case Certificates = 'certificates';
+    case Clients = 'clients';
 
     public const MAX_ABOUT_POINTS = 5;
 
@@ -41,6 +42,7 @@ enum HomeSection: string implements EditablePageSection
             self::Stats => 'Counters',
             self::WhyUs => 'Why choose us',
             self::Certificates => 'Certificates',
+            self::Clients => 'Clients',
         };
     }
 
@@ -107,6 +109,11 @@ enum HomeSection: string implements EditablePageSection
                 'heading' => 'Certified To Recognised Standards',
                 'link_label' => 'View All Certificates',
             ],
+            self::Clients => [
+                'eyebrow' => 'Our Clients',
+                'heading' => 'Trusted By Leading Companies',
+                'link_label' => 'View All Clients',
+            ],
         };
     }
 
@@ -127,7 +134,7 @@ enum HomeSection: string implements EditablePageSection
                 'image_bottom' => 700,
                 'decoration_image' => 700,
             ],
-            self::Products, self::Industries, self::WhyUs, self::Certificates => [],
+            self::Products, self::Industries, self::WhyUs, self::Certificates, self::Clients => [],
             self::Stats => [
                 'word_image' => 1600,
             ],

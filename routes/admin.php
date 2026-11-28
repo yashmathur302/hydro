@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\CertificatesPageController;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\ClientsPageController;
 use App\Http\Controllers\Admin\ContactPageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
@@ -79,6 +80,8 @@ Route::middleware(['auth', 'auth.session'])->group(function (): void {
     Route::put('products-page', [ProductsPageController::class, 'update'])->name('products-page.update');
     Route::get('certificates-page', [CertificatesPageController::class, 'edit'])->name('certificates-page.edit');
     Route::put('certificates-page', [CertificatesPageController::class, 'update'])->name('certificates-page.update');
+    Route::get('clients-page', [ClientsPageController::class, 'edit'])->name('clients-page.edit');
+    Route::put('clients-page', [ClientsPageController::class, 'update'])->name('clients-page.update');
 
     Route::resource('pages', PageController::class)->except('show');
 

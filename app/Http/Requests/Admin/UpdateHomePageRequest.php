@@ -71,6 +71,10 @@ final class UpdateHomePageRequest extends FormRequest
             'certificates.eyebrow' => ['nullable', 'string', 'max:80'],
             'certificates.heading' => ['required', 'string', 'max:120'],
             'certificates.link_label' => ['nullable', 'string', 'max:40'],
+
+            'clients.eyebrow' => ['nullable', 'string', 'max:80'],
+            'clients.heading' => ['required', 'string', 'max:120'],
+            'clients.link_label' => ['nullable', 'string', 'max:40'],
         ];
 
         $rules += $this->imageRules(HomeSection::cases());
@@ -102,6 +106,7 @@ final class UpdateHomePageRequest extends FormRequest
             'industries.heading' => 'industries heading',
             'why_us.heading' => 'why choose us heading',
             'certificates.heading' => 'certificates heading',
+            'clients.heading' => 'clients heading',
         ];
     }
 

@@ -47,6 +47,7 @@ enum LayoutSection: string implements EditablePageSection
                     ['label' => 'About Us', 'url' => '/about-us'],
                     ['label' => 'Products', 'url' => '/products'],
                     ['label' => 'Certificates', 'url' => '/certificates'],
+                    ['label' => 'Clients', 'url' => '/clients'],
                     ['label' => 'Contact Us', 'url' => '/contact-us'],
                 ],
             ],
