@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property int $id
@@ -100,6 +101,37 @@ class Product extends Model
     public function enquiries(): HasMany
     {
         return $this->hasMany(Enquiry::class);
+    }
+
+    /**
+     * Public product page address.
+     */
+    public function url(): string
+    {
+        return route('products.show', $this->slug);
+    }
+
+    public function brochureUrl(): ?string
+    {
+        return $this->brochure_path ? Storage::disk('public')->url($this->brochure_path) : null;
+    }
+
+    /**
+     * Whether visitors may see this product: it and its category are active.
+     */
+    public function isPublished(): bool
+    {
+        return $this->is_active && $this->category?->is_active === true;
+    }
+
+    /**
+     * Active products in active categories.
+     */
+    #[Scope]
+    protected function published(Builder $query): void
+    {
+        $query->where($this->qualifyColumn('is_active'), true)
+            ->whereHas('category', static fn (Builder $category) => $category->where('is_active', true));
     }
 
     #[Scope]

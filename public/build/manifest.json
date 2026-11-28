@@ -61,7 +61,7 @@
     ]
   },
   "resources/css/site.css": {
-    "file": "assets/site-D3CEB9xN.css",
+    "file": "assets/site-BhZrzI3B.css",
     "src": "resources/css/site.css",
     "isEntry": true,
     "name": "site",
@@ -97,7 +97,7 @@
     "isDynamicEntry": true
   },
   "resources/js/site.js": {
-    "file": "assets/site-DXXXQxc2.js",
+    "file": "assets/site-BNzLr5wx.js",
     "name": "site",
     "src": "resources/js/site.js",
     "isEntry": true

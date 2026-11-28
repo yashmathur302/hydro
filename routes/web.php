@@ -23,6 +23,9 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('about-us', AboutController::class)->name('about');
 Route::get('certificates', CertificatesController::class)->name('certificates');
 Route::get('products', [ProductController::class, 'index'])->name('products.index');
+Route::get('products/{slug}', [ProductController::class, 'show'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
+    ->name('products.show');
 Route::get('contact-us', ContactController::class)->name('contact');
 
 Route::middleware('throttle:enquiries')->group(function (): void {

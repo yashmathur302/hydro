@@ -26,8 +26,7 @@ final class HomeController extends Controller
             'about' => $pageSections->section(HomeSection::About),
             'productsSection' => $pageSections->section(HomeSection::Products),
             'products' => Product::query()
-                ->active()
-                ->whereHas('category', static fn ($query) => $query->active())
+                ->published()
                 ->with('primaryImage')
                 ->orderByDesc('is_featured')
                 ->ordered()
