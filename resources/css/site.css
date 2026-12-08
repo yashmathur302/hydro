@@ -971,6 +971,121 @@ main:focus {
 }
 
 /* --------------------------------------------------------------------------
+   7c. Home: services
+   -------------------------------------------------------------------------- */
+.service-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 2rem 1.75rem;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid #eef0f1;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgb(13 43 49 / 0.05);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Accent line that grows along the bottom edge on hover. */
+.service-card::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    content: '';
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+}
+
+.service-card:hover {
+    box-shadow: 0 16px 36px rgb(13 43 49 / 0.1);
+    transform: translateY(-4px);
+}
+
+.service-card:hover::after {
+    transform: scaleX(1);
+}
+
+.service-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.service-card__icon-box {
+    display: grid;
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    place-items: center;
+    color: var(--color-primary);
+    background: var(--color-band);
+    border-radius: 6px;
+    transition: color var(--transition), background-color var(--transition);
+}
+
+.service-card:hover .service-card__icon-box {
+    color: var(--color-white);
+    background: var(--color-primary);
+}
+
+.service-card__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+/* Large outlined number in the corner. */
+.service-card__number {
+    margin-left: auto;
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px #cfd8da;
+}
+
+.service-card__title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-heading);
+}
+
+.service-card__text {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--color-text);
+}
+
+@media (min-width: 640px) {
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 992px) {
+    .service-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
    8. Home: industries we serve
    -------------------------------------------------------------------------- */
 .industries .section-title {

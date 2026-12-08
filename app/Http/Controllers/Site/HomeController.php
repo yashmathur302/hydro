@@ -32,6 +32,7 @@ final class HomeController extends Controller
                 ->ordered()
                 ->limit(Product::HOME_LIMIT)
                 ->get(),
+            'services' => $pageSections->section(HomeSection::Services),
             'industriesSection' => $pageSections->section(HomeSection::Industries),
             'industries' => Industry::query()->active()->ordered()->get(),
             'stats' => $pageSections->section(HomeSection::Stats),

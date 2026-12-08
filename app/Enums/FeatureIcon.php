@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Enums;
 
 /**
- * Icons the admin can choose for industries and "why choose us" cards.
+ * Icons the admin can choose for industries, services and "why choose us" cards.
  * Drawn in resources/views/components/site/feature-icon.blade.php.
  */
 enum FeatureIcon: string
@@ -26,6 +26,12 @@ enum FeatureIcon: string
     case Global = 'global';
     case Experience = 'experience';
     case Team = 'team';
+    case HydroTest = 'hydro-test';
+    case Pigging = 'pigging';
+    case VacuumDrying = 'vacuum-drying';
+    case Nitrogen = 'nitrogen';
+    case Pneumatic = 'pneumatic';
+    case LeakTest = 'leak-test';
 
     public function label(): string
     {
@@ -46,6 +52,12 @@ enum FeatureIcon: string
             self::Global => 'Global',
             self::Experience => 'Experience',
             self::Team => 'Team',
+            self::HydroTest => 'Hydro testing',
+            self::Pigging => 'Pigging',
+            self::VacuumDrying => 'Vacuum drying',
+            self::Nitrogen => 'Nitrogen cylinder',
+            self::Pneumatic => 'Air / pneumatic',
+            self::LeakTest => 'Leak testing',
         };
     }
 

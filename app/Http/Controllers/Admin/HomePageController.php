@@ -19,6 +19,7 @@ final class HomePageController extends Controller
             'hero' => $pageSections->section(HomeSection::Hero),
             'about' => $pageSections->section(HomeSection::About),
             'products' => $pageSections->section(HomeSection::Products),
+            'services' => $pageSections->section(HomeSection::Services),
             'industries' => $pageSections->section(HomeSection::Industries),
             'stats' => $pageSections->section(HomeSection::Stats),
             'whyUs' => $pageSections->section(HomeSection::WhyUs),

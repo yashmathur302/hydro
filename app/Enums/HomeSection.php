@@ -15,6 +15,7 @@ enum HomeSection: string implements EditablePageSection
     case Hero = 'hero';
     case About = 'about';
     case Products = 'products';
+    case Services = 'services';
     case Industries = 'industries';
     case Stats = 'stats';
     case WhyUs = 'why_us';
@@ -27,6 +28,8 @@ enum HomeSection: string implements EditablePageSection
 
     public const MAX_WHY_ITEMS = 6;
 
+    public const MAX_SERVICE_ITEMS = 9;
+
     public function page(): string
     {
         return 'home';
@@ -38,6 +41,7 @@ enum HomeSection: string implements EditablePageSection
             self::Hero => 'Banner',
             self::About => 'About us',
             self::Products => 'Products',
+            self::Services => 'Services',
             self::Industries => 'Industries',
             self::Stats => 'Counters',
             self::WhyUs => 'Why choose us',
@@ -78,6 +82,18 @@ enum HomeSection: string implements EditablePageSection
                 'eyebrow' => 'Our Products',
                 'heading' => 'Pigging Equipment For Every Pipeline',
                 'link_label' => 'View All Products',
+            ],
+            self::Services => [
+                'eyebrow' => 'Our Services',
+                'heading' => 'Pipeline Testing, Pigging And Commissioning Services',
+                'items' => [
+                    ['icon' => 'hydro-test', 'title' => 'All Type Hydro Testing With Swabbing', 'text' => 'Hydrostatic testing of pipelines with swabbing to clean the line and remove water after the test.'],
+                    ['icon' => 'pigging', 'title' => 'Pigging Services', 'text' => 'Cleaning, gauging and dewatering runs with the right pig for every line size and condition.'],
+                    ['icon' => 'vacuum-drying', 'title' => 'Vacuum Drying Services', 'text' => 'Drying pipelines under vacuum to remove remaining moisture before they go into service.'],
+                    ['icon' => 'nitrogen', 'title' => 'N2 Purging & Commissioning Services', 'text' => 'Nitrogen purging and inerting to make pipelines safe and ready for commissioning.'],
+                    ['icon' => 'pneumatic', 'title' => 'Pneumatic Testing', 'text' => 'Pressure testing with air or nitrogen where water cannot be used in the line.'],
+                    ['icon' => 'leak-test', 'title' => 'Leak Testing', 'text' => 'Finding and confirming leaks in pipelines and joints before commissioning.'],
+                ],
             ],
             self::Industries => [
                 'eyebrow' => 'Industries We Serve',
@@ -134,7 +150,7 @@ enum HomeSection: string implements EditablePageSection
                 'image_bottom' => 700,
                 'decoration_image' => 700,
             ],
-            self::Products, self::Industries, self::WhyUs, self::Certificates, self::Clients => [],
+            self::Products, self::Services, self::Industries, self::WhyUs, self::Certificates, self::Clients => [],
             self::Stats => [
                 'word_image' => 1600,
             ],

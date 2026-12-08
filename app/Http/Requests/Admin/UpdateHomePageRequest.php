@@ -68,6 +68,13 @@ final class UpdateHomePageRequest extends FormRequest
             'products.heading' => ['required', 'string', 'max:120'],
             'products.link_label' => ['nullable', 'string', 'max:40'],
 
+            'services.eyebrow' => ['nullable', 'string', 'max:80'],
+            'services.heading' => ['required', 'string', 'max:120'],
+            'services.items' => ['nullable', 'array', 'max:'.HomeSection::MAX_SERVICE_ITEMS],
+            'services.items.*.icon' => ['nullable', Rule::enum(FeatureIcon::class)],
+            'services.items.*.title' => ['nullable', 'string', 'max:80'],
+            'services.items.*.text' => ['nullable', 'string', 'max:200'],
+
             'certificates.eyebrow' => ['nullable', 'string', 'max:80'],
             'certificates.heading' => ['required', 'string', 'max:120'],
             'certificates.link_label' => ['nullable', 'string', 'max:40'],
@@ -103,6 +110,7 @@ final class UpdateHomePageRequest extends FormRequest
             'hero.heading' => 'banner heading',
             'about.heading' => 'about heading',
             'products.heading' => 'products heading',
+            'services.heading' => 'services heading',
             'industries.heading' => 'industries heading',
             'why_us.heading' => 'why choose us heading',
             'certificates.heading' => 'certificates heading',
@@ -132,6 +140,10 @@ final class UpdateHomePageRequest extends FormRequest
 
         if ($section === HomeSection::WhyUs) {
             $text['items'] = $this->filledRows($text['items'] ?? [], 'title', ['icon', 'title']);
+        }
+
+        if ($section === HomeSection::Services) {
+            $text['items'] = $this->filledRows($text['items'] ?? [], 'title', ['icon', 'title', 'text']);
         }
 
         return $text;

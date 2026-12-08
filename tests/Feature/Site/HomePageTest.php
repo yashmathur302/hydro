@@ -91,6 +91,28 @@ final class HomePageTest extends TestCase
             ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false);
     }
 
+    public function test_services_section_shows_the_default_services(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('id="services-heading"', false)
+            ->assertSeeInOrder([
+                'All Type Hydro Testing With Swabbing',
+                'Pigging Services',
+                'Vacuum Drying Services',
+                'N2 Purging &amp; Commissioning Services',
+                'Pneumatic Testing',
+                'Leak Testing',
+            ], false);
+    }
+
+    public function test_services_section_is_hidden_without_services(): void
+    {
+        app(PageSectionService::class)->save(HomeSection::Services, ['heading' => 'Services', 'items' => []], [], []);
+
+        $this->get(route('home'))->assertOk()->assertDontSee('services-heading');
+    }
+
     public function test_products_section_is_hidden_without_products(): void
     {
         $this->get(route('home'))->assertOk()->assertDontSee('home-products-heading');
