@@ -48,6 +48,7 @@
                     <x-admin.nav-link tone="sky" :href="route('admin.about-page.edit')" icon="info" :active="request()->routeIs('admin.about-page.*')">About Us page</x-admin.nav-link>
                     <x-admin.nav-link tone="emerald" :href="route('admin.products-page.edit')" icon="image" :active="request()->routeIs('admin.products-page.*')">Products Page</x-admin.nav-link>
                     <x-admin.nav-link tone="teal" :href="route('admin.contact-page.edit')" icon="phone" :active="request()->routeIs('admin.contact-page.*')">Contact Us page</x-admin.nav-link>
+                    <x-admin.nav-link tone="orange" :href="route('admin.services.index')" icon="tools" :active="request()->routeIs('admin.services.*')">Services</x-admin.nav-link>
                     <x-admin.nav-link tone="red" :href="route('admin.industries.index')" icon="factory" :active="request()->routeIs('admin.industries.*')">Industries</x-admin.nav-link>
                     <x-admin.nav-link tone="purple" :href="route('admin.clients.index')" icon="handshake" :active="request()->routeIs('admin.clients.*', 'admin.clients-page.*')">Clients</x-admin.nav-link>
                     <x-admin.nav-link tone="amber" :href="route('admin.certificates.index')" icon="award" :active="request()->routeIs('admin.certificates.*', 'admin.certificates-page.*')">Certificates</x-admin.nav-link>

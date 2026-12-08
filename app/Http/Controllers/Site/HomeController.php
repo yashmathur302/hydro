@@ -10,6 +10,7 @@ use App\Models\Certificate;
 use App\Models\Client;
 use App\Models\Industry;
 use App\Models\Product;
+use App\Models\Service;
 use App\Services\PageSectionService;
 use App\Support\Seo\SeoMetaFactory;
 use Illuminate\View\View;
@@ -32,7 +33,8 @@ final class HomeController extends Controller
                 ->ordered()
                 ->limit(Product::HOME_LIMIT)
                 ->get(),
-            'services' => $pageSections->section(HomeSection::Services),
+            'servicesSection' => $pageSections->section(HomeSection::Services),
+            'services' => Service::query()->active()->ordered()->get(),
             'industriesSection' => $pageSections->section(HomeSection::Industries),
             'industries' => Industry::query()->active()->ordered()->get(),
             'stats' => $pageSections->section(HomeSection::Stats),

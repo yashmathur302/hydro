@@ -6,7 +6,6 @@
     $points = array_pad(old('about.points', $about['points'] ?? []), HomeSection::MAX_ABOUT_POINTS, '');
     $statRows = array_pad(old('stats.items', $stats['items'] ?? []), HomeSection::STAT_COUNT, ['value' => '', 'label' => '']);
     $whyRows = array_pad(old('why_us.items', $whyUs['items'] ?? []), HomeSection::MAX_WHY_ITEMS, ['icon' => '', 'title' => '']);
-    $serviceRows = array_pad(old('services.items', $services['items'] ?? []), HomeSection::MAX_SERVICE_ITEMS, ['icon' => '', 'title' => '', 'text' => '']);
     $iconOptions = \App\Enums\FeatureIcon::options();
 @endphp
 
@@ -94,26 +93,13 @@
                 </div>
             </x-admin.card>
 
-            <x-admin.card id="services" title="Services" description="Service cards with an icon, a title and a short description.">
+            <x-admin.card id="services" title="Services" description="Heading above the service photo cards. The services themselves are managed under Content › Services.">
                 <div class="form-stack">
                     <div class="form-grid">
                         <x-admin.form.input name="services[eyebrow]" label="Small text above the heading" :value="$services['eyebrow']" maxlength="80" />
                         <x-admin.form.input name="services[heading]" label="Heading" :value="$services['heading']" required maxlength="120" />
                     </div>
-
-                    @foreach ($serviceRows as $index => $row)
-                        <fieldset class="fieldset">
-                            <legend class="form-label">Service {{ $index + 1 }}</legend>
-                            <div class="form-stack">
-                                <div class="form-grid">
-                                    <x-admin.form.select name="services[items][{{ $index }}][icon]" label="Icon" :options="$iconOptions" :value="$row['icon'] ?? ''" placeholder="Choose an icon" />
-                                    <x-admin.form.input name="services[items][{{ $index }}][title]" label="Title" :value="$row['title'] ?? ''" maxlength="80" />
-                                </div>
-                                <x-admin.form.textarea name="services[items][{{ $index }}][text]" label="Short description" :value="$row['text'] ?? ''" maxlength="200" counter rows="2" />
-                            </div>
-                        </fieldset>
-                    @endforeach
-                    <p class="form-text mb-0">Services without a title are hidden; the section is hidden when none has a title.</p>
+                    <p class="mb-0"><a href="{{ route('admin.services.index') }}">Manage services</a></p>
                 </div>
             </x-admin.card>
 

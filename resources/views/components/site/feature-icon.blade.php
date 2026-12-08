@@ -58,23 +58,5 @@
         @case('team')
             <circle cx="18" cy="16" r="6"/><path d="M5.5 40c0-7.2 5.6-12.5 12.5-12.5S30.5 32.8 30.5 40"/><circle cx="33.5" cy="17.5" r="5"/><path d="M32 27.5c6 0 10.5 4.5 10.5 11"/>
             @break
-        @case('hydro-test')
-            <path d="M4 30h40M4 42h40"/><circle cx="24" cy="13" r="8"/><path d="M24 13l4-4M24 21v9"/><path d="M14 36h4M24 36h4M34 36h4"/>
-            @break
-        @case('pigging')
-            <path d="M4 13h40M4 35h40"/><rect x="11" y="17" width="18" height="14" rx="7"/><path d="M16 17v14M24 17v14"/><path d="M33 24h10m-3.5-3.5L43 24l-3.5 3.5"/>
-            @break
-        @case('vacuum-drying')
-            <rect x="4" y="15" width="28" height="18" rx="2"/><path d="M9 24c1.7-2.7 3.3-2.7 5 0s3.3 2.7 5 0 3.3-2.7 5 0"/><path d="M32 24h12m-3.5-3.5L44 24l-3.5 3.5"/><path d="M38 15v-4M38 37v-4"/>
-            @break
-        @case('nitrogen')
-            <rect x="15" y="13" width="18" height="31" rx="6"/><path d="M21 13V8h6v5M18 5h12"/><path d="M15 21h18"/><path d="M20 37v-9l8 9v-9"/>
-            @break
-        @case('pneumatic')
-            <path d="M5 17h24a5 5 0 1 0-5-5"/><path d="M5 25h32a5 5 0 1 1-5 5"/><path d="M5 33h16"/><path d="M37 17h6M41 33h2"/>
-            @break
-        @case('leak-test')
-            <path d="M4 10h40M4 24h40"/><path d="M21 24l3-3 2 3-2 3"/><path d="M25 31s-5 5.5-5 9a5 5 0 0 0 10 0c0-3.5-5-9-5-9z"/><path d="M36 30a6 6 0 0 1 4 7M12 30a6 6 0 0 0-4 7"/>
-            @break
     @endswitch
 </svg>

@@ -971,12 +971,12 @@ main:focus {
 }
 
 /* --------------------------------------------------------------------------
-   7c. Home: services
+   7c. Home: services (photo cards)
    -------------------------------------------------------------------------- */
 .service-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+    gap: 1.5rem;
     padding: 0;
     margin: 0;
     list-style: none;
@@ -986,13 +986,10 @@ main:focus {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 2rem 1.75rem;
     overflow: hidden;
     background: var(--color-surface);
-    border: 1px solid #eef0f1;
     border-radius: 6px;
-    box-shadow: 0 12px 30px rgb(13 43 49 / 0.05);
+    box-shadow: 0 12px 30px rgb(13 43 49 / 0.06);
     transition: transform var(--transition), box-shadow var(--transition);
 }
 
@@ -1009,7 +1006,7 @@ main:focus {
 }
 
 .service-card:hover {
-    box-shadow: 0 16px 36px rgb(13 43 49 / 0.1);
+    box-shadow: 0 18px 40px rgb(13 43 49 / 0.12);
     transform: translateY(-4px);
 }
 
@@ -1017,45 +1014,55 @@ main:focus {
     transform: scaleX(1);
 }
 
-.service-card__top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.75rem;
-}
-
-.service-card__icon-box {
-    display: grid;
-    flex: none;
-    width: 4.5rem;
-    height: 4.5rem;
-    place-items: center;
-    color: var(--color-primary);
-    background: var(--color-band);
-    border-radius: 6px;
-    transition: color var(--transition), background-color var(--transition);
-}
-
-.service-card:hover .service-card__icon-box {
-    color: var(--color-white);
+.service-card__media {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
     background: var(--color-primary);
 }
 
-.service-card__icon {
-    width: 2.75rem;
-    height: 2.75rem;
+/* Until a photo is uploaded: brand gradient with fine pipeline stripes. */
+.service-card__media--empty {
+    background:
+        repeating-linear-gradient(135deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 18px),
+        linear-gradient(135deg, var(--color-primary-soft), var(--color-primary-dark));
 }
 
-/* Large outlined number in the corner. */
+.service-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease;
+}
+
+.service-card:hover .service-card__image {
+    transform: scale(1.06);
+}
+
 .service-card__number {
-    margin-left: auto;
+    position: absolute;
+    bottom: 0;
+    left: 1.5rem;
+    display: grid;
+    min-width: 3.25rem;
+    height: 3rem;
+    padding-inline: 0.5rem;
+    place-items: center;
     font-family: var(--font-heading);
-    font-size: 2.75rem;
-    font-weight: 800;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px #cfd8da;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-white);
+    background: var(--color-accent);
+    border-radius: 4px 4px 0 0;
+}
+
+.service-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.5rem 1.5rem 1.75rem;
 }
 
 .service-card__title {
@@ -1081,7 +1088,7 @@ main:focus {
 @media (min-width: 992px) {
     .service-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.5rem;
+        gap: 1.75rem;
     }
 }
 

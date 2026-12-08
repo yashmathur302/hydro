@@ -21,6 +21,7 @@ use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductsPageController;
+use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use Illuminate\Support\Facades\Route;
 
@@ -73,6 +74,7 @@ Route::middleware(['auth', 'auth.session'])->group(function (): void {
     Route::get('about-page', [AboutPageController::class, 'edit'])->name('about-page.edit');
     Route::put('about-page', [AboutPageController::class, 'update'])->name('about-page.update');
 
+    Route::resource('services', ServiceController::class)->except('show');
     Route::resource('industries', IndustryController::class)->except('show');
     Route::resource('clients', ClientController::class)->except('show');
     Route::resource('certificates', CertificateController::class)->except('show');

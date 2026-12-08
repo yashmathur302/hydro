@@ -70,10 +70,6 @@ final class UpdateHomePageRequest extends FormRequest
 
             'services.eyebrow' => ['nullable', 'string', 'max:80'],
             'services.heading' => ['required', 'string', 'max:120'],
-            'services.items' => ['nullable', 'array', 'max:'.HomeSection::MAX_SERVICE_ITEMS],
-            'services.items.*.icon' => ['nullable', Rule::enum(FeatureIcon::class)],
-            'services.items.*.title' => ['nullable', 'string', 'max:80'],
-            'services.items.*.text' => ['nullable', 'string', 'max:200'],
 
             'certificates.eyebrow' => ['nullable', 'string', 'max:80'],
             'certificates.heading' => ['required', 'string', 'max:120'],
@@ -140,10 +136,6 @@ final class UpdateHomePageRequest extends FormRequest
 
         if ($section === HomeSection::WhyUs) {
             $text['items'] = $this->filledRows($text['items'] ?? [], 'title', ['icon', 'title']);
-        }
-
-        if ($section === HomeSection::Services) {
-            $text['items'] = $this->filledRows($text['items'] ?? [], 'title', ['icon', 'title', 'text']);
         }
 
         return $text;

@@ -28,8 +28,6 @@ enum HomeSection: string implements EditablePageSection
 
     public const MAX_WHY_ITEMS = 6;
 
-    public const MAX_SERVICE_ITEMS = 9;
-
     public function page(): string
     {
         return 'home';
@@ -86,14 +84,6 @@ enum HomeSection: string implements EditablePageSection
             self::Services => [
                 'eyebrow' => 'Our Services',
                 'heading' => 'Pipeline Testing, Pigging And Commissioning Services',
-                'items' => [
-                    ['icon' => 'hydro-test', 'title' => 'All Type Hydro Testing With Swabbing', 'text' => 'Hydrostatic testing of pipelines with swabbing to clean the line and remove water after the test.'],
-                    ['icon' => 'pigging', 'title' => 'Pigging Services', 'text' => 'Cleaning, gauging and dewatering runs with the right pig for every line size and condition.'],
-                    ['icon' => 'vacuum-drying', 'title' => 'Vacuum Drying Services', 'text' => 'Drying pipelines under vacuum to remove remaining moisture before they go into service.'],
-                    ['icon' => 'nitrogen', 'title' => 'N2 Purging & Commissioning Services', 'text' => 'Nitrogen purging and inerting to make pipelines safe and ready for commissioning.'],
-                    ['icon' => 'pneumatic', 'title' => 'Pneumatic Testing', 'text' => 'Pressure testing with air or nitrogen where water cannot be used in the line.'],
-                    ['icon' => 'leak-test', 'title' => 'Leak Testing', 'text' => 'Finding and confirming leaks in pipelines and joints before commissioning.'],
-                ],
             ],
             self::Industries => [
                 'eyebrow' => 'Industries We Serve',

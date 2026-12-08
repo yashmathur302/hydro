@@ -10,6 +10,7 @@ use App\Models\Client;
 use App\Models\Industry;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\Service;
 use App\Services\PageSectionService;
 use App\Services\SiteSettingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -106,9 +107,21 @@ final class HomePageTest extends TestCase
             ], false);
     }
 
+    public function test_service_photo_is_shown_and_hidden_services_are_left_out(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('services/photo.webp', 'x');
+        Service::query()->where('name', 'Pigging Services')->update(['image_path' => 'services/photo.webp']);
+        Service::query()->where('name', 'Leak Testing')->update(['is_active' => false]);
+
+        $this->get(route('home'))
+            ->assertSee('services/photo.webp', false)
+            ->assertDontSee('Leak Testing');
+    }
+
     public function test_services_section_is_hidden_without_services(): void
     {
-        app(PageSectionService::class)->save(HomeSection::Services, ['heading' => 'Services', 'items' => []], [], []);
+        Service::query()->update(['is_active' => false]);
 
         $this->get(route('home'))->assertOk()->assertDontSee('services-heading');
     }

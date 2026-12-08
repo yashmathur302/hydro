@@ -116,33 +116,6 @@ final class HomePageManagementTest extends TestCase
             ->assertSessionHasErrors('why_us.items.0.icon');
     }
 
-    public function test_service_cards_are_saved_without_empty_rows(): void
-    {
-        $this->actingAs(Admin::factory()->create())
-            ->put(route('admin.home-page.update'), $this->payload([
-                'services' => ['heading' => 'Services', 'items' => [
-                    ['icon' => 'pigging', 'title' => 'Pigging Services', 'text' => 'Cleaning runs.'],
-                    ['icon' => 'leak-test', 'title' => '', 'text' => 'No title, dropped.'],
-                    ['icon' => '', 'title' => 'Leak Testing', 'text' => ''],
-                ]],
-            ]))
-            ->assertSessionHasNoErrors();
-
-        $this->assertSame([
-            ['icon' => 'pigging', 'title' => 'Pigging Services', 'text' => 'Cleaning runs.'],
-            ['icon' => '', 'title' => 'Leak Testing', 'text' => ''],
-        ], app(PageSectionService::class)->section(HomeSection::Services)['items']);
-    }
-
-    public function test_service_description_length_is_limited(): void
-    {
-        $this->actingAs(Admin::factory()->create())
-            ->put(route('admin.home-page.update'), $this->payload([
-                'services' => ['heading' => 'Services', 'items' => [['title' => 'X', 'text' => str_repeat('a', 201)]]],
-            ]))
-            ->assertSessionHasErrors('services.items.0.text');
-    }
-
     public function test_heading_is_required(): void
     {
         $this->actingAs(Admin::factory()->create())
